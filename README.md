@@ -612,7 +612,6 @@ A typical development command is:
 python -m uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-This command assumes that the FastAPI application instance is exposed as `app` in `app/main.py`. If the entry-point module is located elsewhere in the project, use the corresponding module path.
 
 When available, the FastAPI interactive API documentation can be accessed at:
 
