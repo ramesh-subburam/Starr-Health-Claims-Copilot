@@ -1,0 +1,9 @@
+﻿{
+  "policy_number": "EXAMPLE-POLICY-001",
+  "plan": "Example Health Plan",
+  "member_name": "Example Member",
+  "age": 36,
+  "date_of_birth": "1990-01-01",
+  "sum_insured": 500000,
+  "first_policy_start_date": "REPLACE_WITH_GETPOLICY_VALUE"
+}

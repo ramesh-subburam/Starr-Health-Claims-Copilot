@@ -1,0 +1,48 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+# Synthetic claim files and derived OCR are not committed to the public repo.
+data/raw/
+data/processed/
+*.sqlite3
+*.db
+
+# Additional sensitive and generated competition artifacts
+data/processed_gold/
+
+# Environment-specific secrets
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# SQLite runtime files
+*-wal
+*-shm
+
+# Runtime logs and test coverage
+*.log
+.coverage
+htmlcov/
+
+# SQLite journal files
+*-journal
+
+# Generated evaluation outputs
+evals/results/
+
+# Local diagnostic scripts
+/diagnose_*.py
+/inspect_*.py
+/test_clm013_ocr.py
+
+# Internal repair and troubleshooting documents
+/CHANGELOG_*OCR*
+/CHANGELOG_*REPAIR*
+/README_*OCR*
+/README_*REPAIR*
+/README_GOLDSET_*.md
+/README_IMPORT_FIX.txt
+/M7_1_HARDENING_NOTES.txt
