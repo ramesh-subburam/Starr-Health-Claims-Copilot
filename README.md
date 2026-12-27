@@ -3,9 +3,40 @@
 An AI-assisted health insurance claims processing prototype developed as part of the India AI Open by AccioJob competition, addressing the Starr Health claims-processing challenge. The application processes claim documents, extracts structured information using OCR, applies deterministic policy rules, identifies potential fraud indicators, and provides an officer workbench for reviewing and recording claim decisions.
 
 It also includes an integration layer for communicating with the Starr SOAP sandbox and an evaluation hook for asynchronous claim processing.
+> 🚀 **Live Demo:** https://starr-health-claims-copilot.streamlit.app/
+>
+> **Source Code:** https://github.com/ramesh-subburam/Starr-Health-Claims-Copilot
+>
+> **Competition:** India AI Open by AccioJob
+> > **Project status:** Deployed Streamlit Community Cloud application featuring
+> multi-document uploads, OCR-based extraction, deterministic policy
+> adjudication, fraud and quality indicators, and a human-review workbench.
+> Latest local validation: 111 automated tests passed.
+> >
+> > ## Live Demo and Deployment
 
-> **Project status:** Competition prototype with document processing, deterministic adjudication, a Streamlit officer workbench, M7 policy updates, automated tests, and a successfully submitted and reconciled decision in the SOAP sandbox.
+The application is deployed using Streamlit Community Cloud.
 
+- **Live URL:** https://starr-health-claims-copilot.streamlit.app/
+- **Entrypoint:** `app/workbench/ui.py`
+- **OCR dependency:** Tesseract OCR
+- **System dependency:** `packages.txt`
+- **Python dependencies:** `requirements.txt`
+
+### Upload limits
+
+- Maximum 10 documents per claim.
+- Maximum 15 MB per file.
+- Maximum 40 MB combined per claim.
+
+### Public demo limitations
+
+- No officer authentication or role-based access control.
+- Temporary, isolated per-session storage.
+- Public-mode officer decisions are temporary review records, not official claim decisions.
+- SOAP decision submission and reconciliation are disabled in public mode.
+- Only authorized, sanitized competition documents should be uploaded.
+- Do not upload real patient information or production PHI.
 ---
 
 ## Table of Contents
@@ -507,8 +538,8 @@ See [`README_GOLD_EVAL.md`](README_GOLD_EVAL.md) for the evaluation process and 
 ### 1. Clone the repository
 
 ```powershell
-git clone <YOUR_REPOSITORY_URL>
-cd StarrClaimsCopilot
+git clone https://github.com/ramesh-subburam/Starr-Health-Claims-Copilot.git
+cd Starr-Health-Claims-Copilot
 ```
 
 If you are already working in the project directory, skip this step.
@@ -578,7 +609,7 @@ The application uses FastAPI for its API layer.
 A typical development command is:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 This command assumes that the FastAPI application instance is exposed as `app` in `app/main.py`. If the entry-point module is located elsewhere in the project, use the corresponding module path.
