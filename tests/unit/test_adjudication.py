@@ -95,6 +95,29 @@ def test_smart_copay_only_for_age_61_plus_at_admission():
     assert over_61["payable_amount"] == 90000.0
 
 
+
+def test_smart_copay_applies_on_exact_61st_birthday_at_admission():
+    claim = make_claim(
+        [{"description": "Pharmacy", "amount": 100000}],
+        admission="2026-11-21",
+        discharge="2026-11-22",
+    )
+    context = smart_context(date_of_birth="1965-11-21")
+
+    result = adjudicate_claim(claim, context)
+
+    assert result["age_at_admission"] == 61
+    assert result["payable_amount"] == 90000.0
+
+    deduction = next(
+        item for item in result["deductions"]
+        if item["type"] == "age_copay"
+    )
+    assert deduction["rate"] == 0.10
+    assert deduction["amount"] == 10000.0
+    assert deduction["clause"] == "6.1"
+
+
 def test_family_floater_has_no_age_copay():
     claim = make_claim([{"description": "Pharmacy", "amount": 100000}])
     result = adjudicate_claim(claim, smart_context(plan="Starr Family Floater"))

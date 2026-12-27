@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -269,18 +270,50 @@ def turnaround_metrics(processed_dir: Path, jobs_db: Path, audit_db: Path) -> di
             durations.append(max(0.0, (end - start).total_seconds()))
         except (KeyError, TypeError, ValueError):
             continue
+    # Count both background-worker jobs and synchronous workbench uploads.
+    # A claim may appear in both sources, so use a set to avoid double-counting.
+    completed_ids = {
+        str(job["claim_id"])
+        for job in completed
+        if job.get("claim_id")
+    }
+
+    for claim_id in list_claim_ids(processed_dir):
+        payload = _read_json(processed_dir / f"{claim_id}.json")
+        if payload and payload.get("ingestion_status") in {
+            "completed",
+            "completed_with_errors",
+        }:
+            completed_ids.add(claim_id)
+
     rows = build_queue_rows(processed_dir, jobs_db, audit_db)
     decided = sum(1 for row in rows if row["officer_decision"])
     return {
         "claims_known": len(rows),
-        "ingestion_completed": len(completed),
+        "ingestion_completed": len(completed_ids),
         "officer_decisions": decided,
         "median_ingestion_seconds": sorted(durations)[len(durations) // 2] if durations else None,
     }
 
 
-def project_paths() -> dict[str, Path]:
+def project_paths(workspace_id: str | None = None) -> dict[str, Path]:
     root = Path(os.getenv("STARR_PROJECT_ROOT", Path.cwd())).resolve()
+
+    if workspace_id is not None:
+        try:
+            workspace_token = uuid.UUID(str(workspace_id)).hex
+        except (ValueError, AttributeError, TypeError) as exc:
+            raise ValueError("workspace_id must be a valid UUID") from exc
+
+        workspace = Path(tempfile.gettempdir()) / "starr-claims-workspaces" / workspace_token
+        return {
+            "root": root,
+            "processed": (workspace / "data" / "processed").resolve(),
+            "claims": (workspace / "data" / "raw" / "starr_claims_v1" / "claims").resolve(),
+            "jobs_db": (workspace / "data" / "jobs.sqlite3").resolve(),
+            "audit_db": (workspace / "data" / "workbench_audit.sqlite3").resolve(),
+        }
+
     return {
         "root": root,
         "processed": (root / os.getenv("PROCESSED_DIR", "data/processed")).resolve(),
