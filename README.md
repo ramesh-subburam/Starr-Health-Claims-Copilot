@@ -8,12 +8,12 @@ It also includes an integration layer for communicating with the Starr SOAP sand
 > **Source Code:** https://github.com/ramesh-subburam/Starr-Health-Claims-Copilot
 >
 > **Competition:** India AI Open by AccioJob
-> > **Project status:** Deployed Streamlit Community Cloud application featuring
-> multi-document uploads, OCR-based extraction, deterministic policy
-> adjudication, fraud and quality indicators, and a human-review workbench.
-> Latest local validation: 111 automated tests passed.
-> >
-> > ## Live Demo and Deployment
+**Project status:** Deployed Streamlit Community Cloud application featuring
+multi-document uploads, OCR-based extraction, deterministic policy
+adjudication, fraud and quality indicators, and a human-review workbench.
+Latest local validation: 111 automated tests passed.
+
+ ## Live Demo and Deployment
 
 The application is deployed using Streamlit Community Cloud.
 
